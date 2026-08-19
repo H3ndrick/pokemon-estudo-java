@@ -13,6 +13,7 @@ public class Pokemon {
     private int maxHP;
     private int hpAtual;
     
+    //TODO: Os atributos existem, mas ainda não estão implementados funcionalmente.
     private int attack;
     private int defense;
     private int spAtk;
@@ -22,22 +23,18 @@ public class Pokemon {
     private Tipo tipo;
     private Tipo tipoSecundario;
     
-    //todo: lista de moves
+    //TODO: lista de moves
     private List<Move> moves;
     
     //metodos
     public Pokemon(String nome, int lvl, Tipo tipo){
         this.setNome(nome);
         this.setLvl(lvl);
+        //TODO: decidir como será o calculo de hp a partir dos status base e lvl do pokémon.
         this.setMaxHP(10);
         this.setHpAtual(this.getMaxHP());
         this.setTipo(tipo);
         this.moves = new ArrayList<>();
-        
-        Move move1 = new Move("thunder shock", tipo, 60, 100, 15);
-        Move move2 = new Move("teackle", tipo, 15, 100, 25);
-        this.addMove(move1);
-        this.addMove(move2);
     }
     
     public void sofrerDano(int dano){
@@ -53,8 +50,11 @@ public class Pokemon {
         int danoBaseMove = move.getPower();
         int danoCausado = this.calcularDano(danoBaseMove, alvo.getFraqueza());
         alvo.sofrerDano(danoCausado);
+        //TODO: após a fase de testes remover esse log utilizado para validar os métodos.
+        System.out.println(this.nome + " atacou " + alvo.getNome() + " com " + move.getMoveNome());
     }
     
+    //TODO: será substituído no Card de cálculo de dano.
     public int calcularDano(int danoBase, Tipo fraqueza){
         int danoFinal = danoBase;
         

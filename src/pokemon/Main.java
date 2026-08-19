@@ -1,21 +1,33 @@
 package pokemon;
 
+import pokemon.model.Move;
 import pokemon.model.Pokemon;
 import pokemon.model.Tipo;
 
 public class Main {
     public static void main(String[] args) {
-        Tipo Eletrico = new Tipo("Eletrico");
-        Tipo Fogo = new Tipo("Fogo");
-        Tipo Agua = new Tipo("Fogo", Eletrico);
-        Tipo Grama = new Tipo("Fogo", Fogo);
-        Fogo.setFraqueza(Agua);
+        Tipo normal = new Tipo("Normal");
+        Tipo eletrico = new Tipo("Eletrico");
+        Tipo fogo = new Tipo("Fogo");
+        Tipo agua = new Tipo("Agua", eletrico);
+        Tipo grama = new Tipo("Grama", fogo);
+        fogo.setFraqueza(agua);
         
-        Pokemon pikachu = new Pokemon("Pikachu", 5, Eletrico);
+        Move thunderShock = new Move("Thunder Shock", eletrico, 40, 100, 30); // categoria especial
+        Move tackle = new Move("Tackle", normal, 35, 95, 35); //categoria físico
+        Move ember = new Move("Ember", fogo, 40, 100, 25); //categoria especial
+        
+        Pokemon pikachu = new Pokemon("Pikachu", 5, eletrico);
+        
+        pikachu.addMove(thunderShock);
+        pikachu.addMove(tackle);
         
         System.out.println(pikachu);
         
-        Pokemon charmander = new Pokemon("Charmander", 5, Fogo);
+        Pokemon charmander = new Pokemon("Charmander", 5, fogo); 
+        
+        charmander.addMove(ember);
+        charmander.addMove(tackle);
         
         System.out.println(charmander);
         

@@ -1,17 +1,21 @@
 package pokemon.model;
 
 public class Move {
+    //TODO: categoria do move
     private String moveNome;
     private Tipo tipo;
     private int power;
     private int accuracy;
-    private int powerPoints;
+    private int ppMax;
+    private int ppAtual;
     
-    public Move(String moveNome, Tipo tipo, int power, int accuracy, int powerPoints){
+    public Move(String moveNome, Tipo tipo, int power, int accuracy, int ppMax){
         this.setMoveNome(moveNome);
         this.setTipo(tipo);
         this.setPower(power);
         this.setAccuracy(accuracy);
+        this.setPPMax(ppMax);
+        this.setPPAtual(this.getPPMax());
     }
     
     public String getMoveNome(){
@@ -46,16 +50,24 @@ public class Move {
         this.accuracy = accuracy;
     }
     
-    public int getPP(){
-        return this.powerPoints; 
+    public int getPPMax(){
+        return this.ppMax; 
     }
     
-    public void setPP(int powerPoints){
-        this.powerPoints = powerPoints;
+    public void setPPMax(int ppMax){
+        this.ppMax = ppMax;
+    }
+    
+    public int getPPAtual(){
+        return this.ppAtual; 
+    }
+    
+    public void setPPAtual(int ppAtual){
+        this.ppAtual = ppAtual;
     }
 
     @Override
     public String toString() {
-        return "Move{" + "moveNome=" + moveNome + ", tipo=" + tipo + ", power=" + power + ", accuracy=" + accuracy + ", powerPoints=" + powerPoints + '}';
+        return "Move{" + "moveNome=" + moveNome + ", tipo=" + tipo + ", power=" + power + ", accuracy=" + accuracy + ", ppMax=" + ppMax + ", ppAtual=" + ppAtual + '}';
     }
 }

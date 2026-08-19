@@ -1,5 +1,6 @@
 package pokemon.model;
 
+//TODO: implementar tablea de efetividade
 public class Tipo {
     private String nome;
     private Tipo fraqueza;
